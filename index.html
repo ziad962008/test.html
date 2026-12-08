@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>اختبار المطر</title></head>
+<body style="background:red;color:white;text-align:center;padding:50px;font-family:sans-serif">
+<h1>لو شفت كتب وفلوس نازلة يبقى المطر شغال 💸</h1>
+<button onclick="startRain()" style="padding:15px 30px;font-size:20px;border-radius:20px">دوس هنا للمطر</button>
+<script>
+function startRain(){
+  let emojis = ["📚","📖","💸","💰","⭐"];
+  for(let i=0;i<30;i++){
+    setTimeout(()=>{
+      let d = document.createElement("div");
+      d.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+      d.style.position="fixed"; d.style.top="-50px";
+      d.style.left = Math.random()*90 + "vw";
+      d.style.fontSize="35px"; d.style.zIndex="9999";
+      d.style.transition="top 2s linear";
+      document.body.appendChild(d);
+      setTimeout(()=>{ d.style.top="100vh"; }, 50);
+      setTimeout(()=>d.remove(), 2500);
+    }, i*80);
+  }
+}
+startRain();
+</script>
+</body>
+</html>
